@@ -95,6 +95,7 @@ export default function OnboardingScreen(): React.ReactElement {
           <Txt variant="hero" style={{ marginTop: spacing.lg }}>
             FlareDown
           </Txt>
+          <Kicker style={{ marginTop: spacing.xs }}>Psoriasis Tracker</Kicker>
           <Txt variant="heading" tone="muted" style={{ marginTop: spacing.sm, lineHeight: 26 }}>
             Track your psoriasis and see when a flare might be coming.
           </Txt>

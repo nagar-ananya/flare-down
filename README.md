@@ -1,4 +1,4 @@
-# FlareDown
+# FlareDown: Psoriasis Tracker
 
 <img src="app/assets/icon.png" alt="FlareDown logo" width="120">
 

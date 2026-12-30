@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useRouter } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import { Alert, Pressable, View } from 'react-native';
@@ -229,7 +230,7 @@ export default function SettingsScreen(): React.ReactElement {
 
       <Pressable onPress={onFooterTap} style={{ marginTop: spacing.xl, paddingVertical: spacing.sm }}>
         <Txt variant="caption" tone="faint" center>
-          FlareDown (experimental prototype)
+          {`FlareDown: Psoriasis Tracker · version ${Constants.expoConfig?.version ?? '1.0.0'}`}
         </Txt>
       </Pressable>
     </Screen>
