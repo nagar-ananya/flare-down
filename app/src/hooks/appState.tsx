@@ -20,7 +20,7 @@ import {
 } from '../db/queries';
 import { resetDatabase, runMigrations } from '../db/migrations';
 import { DATABASE_NAME } from '../db/schema';
-import { buildDailyFrame, checkinDayCount, MIN_HISTORY_DAYS } from '../logic/frame';
+import { buildDailyFrame, checkinDayCount } from '../logic/frame';
 import { rulebook } from '../logic/rulebook';
 import { deriveRiskState, type RiskState } from '../logic/risk';
 import type { CheckIn, Profile } from '../types/models';
@@ -180,7 +180,7 @@ export function AppProvider({ children }: { children: React.ReactNode }): React.
     setCheckinDays(0);
     setTodayLogged(false);
     setEnvironmentStatus('idle');
-    setRisk({ status: 'collecting', days: 0, required: MIN_HISTORY_DAYS });
+    setRisk({ status: 'empty' });
   }, []);
 
   const value = useMemo<AppState>(

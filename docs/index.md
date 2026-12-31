@@ -10,8 +10,8 @@ FlareDown helps people with psoriasis see a flare coming. Answer a few quick que
 
 ## Common questions
 
-**Why don't I see a score yet?**
-FlareDown needs 14 days of check-ins to learn what is normal for you. Until then the home screen says it is collecting data.
+**When do I get a score?**
+Right after your first check-in. For the first 14 days it is marked as an early score: some rules look back up to two weeks, so they aren't counted yet and the score may read low. It gets more accurate with each check-in.
 
 **I missed a day. Can I fill it in?**
 Yes. Open History and tap **Log a missed day**.

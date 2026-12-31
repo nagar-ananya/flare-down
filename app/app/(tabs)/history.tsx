@@ -56,7 +56,7 @@ export default function HistoryScreen(): React.ReactElement {
         const frame = buildDailyFrame(rows);
         const next = new Map<string, number>();
         frame.dates.forEach((date, i) => {
-          if (i >= MIN_HISTORY_DAYS && canPredict(frame, i)) {
+          if (canPredict(frame, i)) {
             next.set(date, scoreDay(frame, i, rulebook).score);
           }
         });

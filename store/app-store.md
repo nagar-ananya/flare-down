@@ -34,7 +34,7 @@ LOCAL WEATHER, AUTOMATICALLY
 Air pollution, temperature drops and sunshine come from a free weather service using your approximate location.
 
 A FLARE RISK SCORE FOR THE NEXT 3 DAYS
-After two weeks of check-ins, FlareDown shows a score from 0 to 100. Nothing is hidden: the score is 12 simple rules added together, and you can see exactly how many points each one added today, how it works and why it matters.
+From your first check-in, FlareDown shows a score from 0 to 100, and it gets more accurate over the first two weeks as it learns what's normal for you. Nothing is hidden: the score is 12 simple rules added together, and you can see exactly how many points each one added today, how it works and why it matters.
 
 HISTORY
 A calendar colours each day by how your skin looked, so patterns are easy to spot. Forgot a day? Fill it in later.
@@ -74,13 +74,13 @@ Answer **None / No** to everything except anything about medical or health infor
 
 > FlareDown needs no account. All data stays on the device.
 >
-> The flare risk score appears after 14 days of daily check-ins, so a fresh install shows "Collecting data" on the home screen. The screenshots show the app with a month of check-ins. The attached screen recording shows the score, the daily check-in, the rule breakdown, history and the Reset tab with data.
+> To try it: finish the short setup, then tap "Log today's check-in" on the home screen and answer the questions. The flare risk score appears as soon as you save. For the first 14 days it is marked as an early score, because some rules look back up to two weeks. The screenshots show the app after a month of check-ins.
 >
 > Location: the app asks for approximate location only, rounds it to about 1 km and sends it to Open-Meteo (open-meteo.com) for weather and air quality. You can skip location and type a city instead.
 >
 > FlareDown is a personal tracking tool and shows a disclaimer during setup and in Settings → Scoring & disclaimer. It does not diagnose or recommend treatment.
 
-- Attachment: a 1–2 minute screen recording of the app with data (the demo video, without the talk, works).
+- Attachment: optional. A short screen recording of the app with a month of data helps the reviewer see the full score.
 
 ## Screenshots
 

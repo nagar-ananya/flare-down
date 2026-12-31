@@ -36,6 +36,7 @@ import {
 } from '../../src/db/queries';
 import { useApp } from '../../src/hooks/appState';
 import { useTheme } from '../../src/hooks/useTheme';
+import { MIN_HISTORY_DAYS } from '../../src/logic/frame';
 import { bandStyle, radius, spacing, type Palette } from '../../src/theme';
 import type { EnvironmentDay, RiskBand } from '../../src/types/models';
 import { addDays, dateRange, formatLong, todayLocal } from '../../src/utils/dates';
@@ -147,14 +148,8 @@ export default function TodayScreen(): React.ReactElement {
       <Reveal delay={70}>
         <View style={{ marginTop: spacing.lg }}>
           {risk.status === 'loading' ? <LoadingCard /> : null}
-          {risk.status === 'collecting' ? (
-            <CollectingCard
-              days={risk.days}
-              required={risk.required}
-              ribbon={ribbon}
-              onCheckIn={() => router.push('/checkin')}
-              onBackfill={() => router.push('/backfill')}
-            />
+          {risk.status === 'empty' ? (
+            <EmptyCard onBackfill={() => router.push('/backfill')} />
           ) : null}
           {risk.status === 'sparse' ? (
             <SparseCard ribbon={ribbon} onBackfill={() => router.push('/backfill')} />
@@ -163,6 +158,7 @@ export default function TodayScreen(): React.ReactElement {
             <ReadyCard
               score={risk.score}
               band={risk.band}
+              days={risk.days}
               onOpen={() => router.push('/risk-detail')}
             />
           ) : null}
@@ -245,10 +241,12 @@ function LoadingCard(): React.ReactElement {
 function ReadyCard({
   score,
   band,
+  days,
   onOpen,
 }: {
   score: number;
   band: RiskBand;
+  days: number;
   onOpen: () => void;
 }): React.ReactElement {
   const { palette } = useTheme();
@@ -281,6 +279,23 @@ function ReadyCard({
           Lower is better. A higher score means a flare is more likely.
         </Txt>
 
+        {days < MIN_HISTORY_DAYS ? (
+          <View
+            style={{
+              marginTop: spacing.md,
+              padding: spacing.md,
+              borderRadius: radius.md,
+              backgroundColor: palette.primarySoft,
+            }}
+          >
+            <Txt variant="label">{`Early score: ${days} of ${MIN_HISTORY_DAYS} days`}</Txt>
+            <Txt variant="caption" tone="muted" style={{ marginTop: 2, lineHeight: 18 }}>
+              Some rules look back up to two weeks, so they aren't counted yet and the score may read
+              low. It gets more accurate with each check-in.
+            </Txt>
+          </View>
+        ) : null}
+
         <View
           style={{
             flexDirection: 'row',
@@ -302,62 +317,26 @@ function ReadyCard({
   );
 }
 
-function CollectingCard({
-  days,
-  required,
-  ribbon,
-  onCheckIn,
-  onBackfill,
-}: {
-  days: number;
-  required: number;
-  ribbon: readonly { date: string; logged: boolean }[];
-  onCheckIn: () => void;
-  onBackfill: () => void;
-}): React.ReactElement {
-  const { palette } = useTheme();
+// The check-in button sits right below this card, so it only offers backfilling.
+function EmptyCard({ onBackfill }: { onBackfill: () => void }): React.ReactElement {
   return (
     <Card style={{ paddingTop: spacing.xl }}>
-      <Kicker>Collecting data</Kicker>
+      <Kicker>{RISK_HORIZON_KICKER}</Kicker>
 
-      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: spacing.sm, marginTop: spacing.md }}>
-        <Txt variant="hero" tone="accent" style={{ fontSize: 64, lineHeight: 76 }}>
-          {days}
-        </Txt>
-        <Txt variant="heading" tone="faint">
-          {`of ${required} days`}
-        </Txt>
-      </View>
-
-      <Txt tone="muted" style={{ marginTop: spacing.md, lineHeight: 22, maxWidth: 320 }}>
-        FlareDown needs {required} days of check-ins before it can show a score. Some rules look back
-        up to two weeks, so it needs that much data first.
+      <Txt variant="title" style={{ marginTop: spacing.md }}>
+        Log your first check-in to see your score
+      </Txt>
+      <Txt tone="muted" style={{ marginTop: spacing.sm, lineHeight: 22, maxWidth: 320 }}>
+        Your score shows up as soon as you save your first check-in, and it gets more accurate
+        each day over the first two weeks.
       </Txt>
 
-      <Pill
-        label="No score yet"
-        color={palette.primary}
-        background={palette.primarySoft}
-        style={{ marginTop: spacing.md }}
+      <Button
+        label="Backfill a missed day"
+        variant="secondary"
+        onPress={onBackfill}
+        style={{ marginTop: spacing.lg }}
       />
-
-      {ribbon.length > 0 ? (
-        <View style={{ width: '100%', marginTop: spacing.lg }}>
-          <DayRibbon days={ribbon} height={30} />
-          <Txt variant="caption" tone="faint" style={{ marginTop: spacing.sm }}>
-            Your last {ribbon.length} days
-          </Txt>
-        </View>
-      ) : null}
-
-      <View style={{ width: '100%', marginTop: spacing.xl, gap: spacing.sm }}>
-        <Button label={`Log day ${days + 1}`} onPress={onCheckIn} />
-        <Button label="Backfill a missed day" variant="secondary" onPress={onBackfill} />
-      </View>
-
-      <Txt variant="caption" tone="faint" center style={{ marginTop: spacing.md }}>
-        Your check-ins are saved as you go.
-      </Txt>
     </Card>
   );
 }

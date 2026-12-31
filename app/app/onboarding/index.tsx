@@ -278,8 +278,8 @@ export default function OnboardingScreen(): React.ReactElement {
           >
             <Kicker>What happens next</Kicker>
             <Txt tone="muted" style={{ marginTop: spacing.sm, lineHeight: 21 }}>
-              FlareDown needs 14 days of check-ins before it can show a score. Each check-in takes
-              about 30 seconds.
+              Your score shows up after your first check-in and gets more accurate over the first
+              two weeks. Each check-in takes about 30 seconds.
             </Txt>
           </Card>
 

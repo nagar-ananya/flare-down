@@ -18,13 +18,37 @@ function rows(
 }
 
 describe('deriveRiskState', () => {
-  it('collects until 14 distinct days are logged', () => {
+  it('scores from the first check-in and says how many days it has', () => {
     const state = deriveRiskState(rows([1, 2, 3, 4, 5]), rulebook);
-    expect(state.status).toBe('collecting');
-    if (state.status === 'collecting') {
-      expect(state.days).toBe(5);
-      expect(state.required).toBe(14);
+    expect(state.status).toBe('ready');
+    if (state.status === 'ready') expect(state.days).toBe(5);
+  });
+
+  it('gives a score on day 1, leaving out the rules that need more days', () => {
+    const state = deriveRiskState(rows([4], { stress: 9, itch: 8 }), rulebook);
+    expect(state.status).toBe('ready');
+    if (state.status === 'ready') {
+      expect(state.days).toBe(1);
+      const ids = state.rules.map((r) => r.id);
+      expect(ids).toContain('itch');
+      expect(ids).not.toContain('stress');
+      expect(ids).not.toContain('skin_climbing');
     }
+  });
+
+  it("doesn't count weather-only days before the first check-in as missing", () => {
+    const weather: FrameInputRow[] = Array.from({ length: 14 }, (_, i) => ({
+      date: addDays(START, i),
+      temp_mean_c: 5,
+    }));
+    const first: FrameInputRow = { date: addDays(START, 14), severity: 3, temp_mean_c: 5 };
+    expect(deriveRiskState([...weather, first], rulebook).status).toBe('ready');
+  });
+
+  it("doesn't count today as missing before it's logged", () => {
+    const yesterday: FrameInputRow = { date: START, severity: 3 };
+    const today: FrameInputRow = { date: addDays(START, 1), severity: null, temp_mean_c: 5 };
+    expect(deriveRiskState([yesterday, today], rulebook).status).toBe('ready');
   });
 
   it('is ready once there are 14 logged days and a full recent window', () => {
@@ -43,15 +67,15 @@ describe('deriveRiskState', () => {
     expect(state.status).toBe('sparse');
   });
 
-  it('counts only real check-ins towards the 14, not filled gaps', () => {
+  it('counts only real check-ins as days, not filled gaps', () => {
     const withGaps = rows([1, 2, null, 4, null, 6, 7, null, 9, 10]);
     const state = deriveRiskState(withGaps, rulebook);
-    expect(state.status).toBe('collecting');
-    if (state.status === 'collecting') expect(state.days).toBe(7);
+    expect(state.status).toBe('ready');
+    if (state.status === 'ready') expect(state.days).toBe(7);
   });
 
-  it('returns collecting, not a crash, for no data at all', () => {
-    expect(deriveRiskState([], rulebook).status).toBe('collecting');
+  it('returns empty, not a crash, for no data at all', () => {
+    expect(deriveRiskState([], rulebook).status).toBe('empty');
   });
 });
 

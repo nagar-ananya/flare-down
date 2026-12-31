@@ -1,10 +1,4 @@
-import {
-  buildDailyFrame,
-  canPredict,
-  checkinDayCount,
-  MIN_HISTORY_DAYS,
-  RECENT_WINDOW,
-} from './frame';
+import { buildDailyFrame, canPredict, checkinDayCount, RECENT_WINDOW } from './frame';
 import type { FrameInputRow } from './frame';
 import { scoreDay, topDrivers, helpingFactors, type RuleScore } from './engine';
 import type { Rulebook, RiskBand } from './rulebook';
@@ -12,10 +6,11 @@ import type { CheckIn } from '../types/models';
 
 export type RiskState =
   | { status: 'loading' }
-  | { status: 'collecting'; days: number; required: number }
+  | { status: 'empty' }
   | { status: 'sparse'; days: number }
   | {
       status: 'ready';
+      days: number;
       score: number;
       band: RiskBand;
       date: string;
@@ -35,8 +30,9 @@ export function deriveRiskState(rows: readonly FrameInputRow[], book: Rulebook):
   const frame = buildDailyFrame(rows);
   const days = checkinDayCount(frame);
 
-  if (days < MIN_HISTORY_DAYS) {
-    return { status: 'collecting', days, required: MIN_HISTORY_DAYS };
+  // Rules without enough days yet are left out, so a score can show from day 1.
+  if (days === 0) {
+    return { status: 'empty' };
   }
 
   const index = frame.dates.length - 1;
@@ -53,6 +49,7 @@ export function deriveRiskState(rows: readonly FrameInputRow[], book: Rulebook):
   }
   return {
     status: 'ready',
+    days,
     score: result.score,
     band: result.band,
     date: frame.dates[index],

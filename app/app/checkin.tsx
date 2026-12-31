@@ -17,6 +17,7 @@ import {
 } from '../src/db/queries';
 import { rulebook, useApp } from '../src/hooks/appState';
 import { useTheme } from '../src/hooks/useTheme';
+import { MIN_HISTORY_DAYS } from '../src/logic/frame';
 import { deriveRiskState, withDraftCheckIn, type RiskState } from '../src/logic/risk';
 import { ruleNumber } from '../src/logic/rulebook';
 import { bandStyle, radius, spacing } from '../src/theme';
@@ -357,14 +358,9 @@ function Outlook({ before, after }: { before: RiskState; after: RiskState | null
     return <Txt tone="muted">Working it out…</Txt>;
   }
   if (after.status !== 'ready') {
-    const remaining = after.status === 'collecting' ? Math.max(after.required - after.days, 0) : null;
     return (
       <Txt tone="muted" style={{ lineHeight: 22 }}>
-        {remaining === 0
-          ? 'This check-in unlocks your first score.'
-          : remaining !== null
-            ? `${remaining} more ${remaining === 1 ? 'day' : 'days'} of check-ins until your first score.`
-            : 'Not enough of the last two weeks logged for a score yet.'}
+        Not enough of the last two weeks logged for a score yet.
       </Txt>
     );
   }
@@ -388,6 +384,11 @@ function Outlook({ before, after }: { before: RiskState; after: RiskState | null
             ? `Same as before (${was}).`
             : `${delta > 0 ? 'Up' : 'Down'} ${Math.abs(delta)} from ${was}.`}
       </Txt>
+      {after.days < MIN_HISTORY_DAYS ? (
+        <Txt variant="caption" tone="faint" style={{ marginTop: spacing.sm, lineHeight: 18 }}>
+          {`Early score (${after.days} of ${MIN_HISTORY_DAYS} days). It gets more accurate with each check-in.`}
+        </Txt>
+      ) : null}
     </View>
   );
 }

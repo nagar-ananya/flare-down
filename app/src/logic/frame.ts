@@ -50,6 +50,8 @@ export const FFILL_LIMIT = 3;
 export const MAX_MISSING_FRACTION = 0.4;
 export const RECENT_WINDOW = 14;
 
+// The score starts with the first check-in, but some rules look back two weeks,
+// so it isn't complete until there are this many days.
 export const MIN_HISTORY_DAYS = 14;
 
 const BASELINE_WINDOW = 14;
@@ -199,11 +201,16 @@ function addDerived(columns: Record<string, Series>): void {
   columns.severity_delta = subtract(columns.severity, columns.severity_baseline);
 }
 
+// Counts from the first check-in, and leaves today out until it's logged, so a
+// new user isn't marked down for days before they started.
 export function recentCheckinCoverage(frame: DailyFrame, index: number): number {
-  const start = Math.max(0, index - RECENT_WINDOW + 1);
+  const first = frame.hasCheckin.indexOf(1);
+  const end = frame.hasCheckin[index] ? index : index - 1;
+  if (first < 0 || end < first) return 0;
+  const start = Math.max(first, end - RECENT_WINDOW + 1);
   let sum = 0;
-  for (let i = start; i <= index; i++) sum += frame.hasCheckin[i];
-  return sum / (index - start + 1);
+  for (let i = start; i <= end; i++) sum += frame.hasCheckin[i];
+  return sum / (end - start + 1);
 }
 
 // No score if more than 40% of the last 14 days are missing.

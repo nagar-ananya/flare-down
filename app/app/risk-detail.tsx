@@ -9,6 +9,7 @@ import { Card, Kicker, NumberCircle, Pill, Screen, ShortDisclaimer, Txt } from '
 import { rulebook, useApp } from '../src/hooks/appState';
 import { useTheme } from '../src/hooks/useTheme';
 import { wholePointsById } from '../src/logic/engine';
+import { MIN_HISTORY_DAYS } from '../src/logic/frame';
 import { bandStyle, spacing } from '../src/theme';
 
 interface Row {
@@ -68,6 +69,13 @@ export default function RiskDetailScreen(): React.ReactElement {
           <Txt tone="muted" style={{ marginTop: spacing.lg, lineHeight: 22 }}>
             {`FlareDown checks ${rulebook.rules.length} rules. Each one adds points. Add them up and you get your score.`}
           </Txt>
+          {rows.some((row) => row.points === null) ? (
+            <Txt variant="caption" tone="faint" style={{ marginTop: spacing.sm, lineHeight: 18 }}>
+              {risk.days < MIN_HISTORY_DAYS
+                ? `Rules with a — need more days of check-ins (you have ${risk.days} of ${MIN_HISTORY_DAYS}), so they aren't counted yet. The score may read low until then.`
+                : "Rules with a — don't have enough data right now, so they aren't counted."}
+            </Txt>
+          ) : null}
         </Card>
       </Reveal>
 
