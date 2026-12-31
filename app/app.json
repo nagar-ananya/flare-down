@@ -10,7 +10,7 @@
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.ananya.flaredown",
-      "buildNumber": "1",
+      "buildNumber": "2",
       "config": {
         "usesNonExemptEncryption": false
       },
@@ -48,7 +48,8 @@
         {
           "locationWhenInUsePermission": "FlareDown uses your approximate location only to fetch local weather and air quality. It is never shared.",
           "locationAlwaysAndWhenInUsePermission": false,
-          "locationAlwaysPermission": false
+          "locationAlwaysPermission": false,
+          "motionUsagePermission": "FlareDown does not use motion or activity data and never asks for it."
         }
       ],
       [

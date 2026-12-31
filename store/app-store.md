@@ -84,7 +84,7 @@ Answer **None / No** to everything except anything about medical or health infor
 
 ## Screenshots
 
-In `store/screenshots/iphone-6.9/` (1320 × 2868, the 6.9-inch size App Store Connect asks for). Drag them in this order:
+App Store Connect now asks for the "iPhone with Dynamic Island (medium display)" size, so upload `store/screenshots/iphone-6.3/` (1206 × 2622) on the App Previews and Screenshots tab, not the Header tab. `store/screenshots/iphone-6.9/` has the same shots at 1320 × 2868. Upload them in this order:
 
 1. Today: the score
 2. How the points add up
