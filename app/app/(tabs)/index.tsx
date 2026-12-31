@@ -525,6 +525,9 @@ function ConditionsStrip({
           </View>
         ))}
       </View>
+      <Txt variant="caption" tone="faint" style={{ marginTop: spacing.md, fontSize: 11 }}>
+        Weather data by Open-Meteo.com
+      </Txt>
     </Card>
   );
 }

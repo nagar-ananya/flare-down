@@ -8,8 +8,15 @@
     "userInterfaceStyle": "light",
     "primaryColor": "#B8461F",
     "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "com.ananya.flaredown"
+      "supportsTablet": false,
+      "bundleIdentifier": "com.ananya.flaredown",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSLocationDefaultAccuracyReduced": true
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -39,7 +46,9 @@
       [
         "expo-location",
         {
-          "locationWhenInUsePermission": "FlareDown uses your approximate location only to fetch local weather and air quality. It is never shared."
+          "locationWhenInUsePermission": "FlareDown uses your approximate location only to fetch local weather and air quality. It is never shared.",
+          "locationAlwaysAndWhenInUsePermission": false,
+          "locationAlwaysPermission": false
         }
       ],
       [

@@ -1,10 +1,10 @@
 export const DISCLAIMER_FULL =
-  'FlareDown is an experimental project, not a medical device. It can not diagnose or ' +
+  'FlareDown is a personal tracking tool, not a medical device. It can not diagnose or ' +
   'treat anything, and its scores have not been tested by doctors. This is not ' +
   'medical advice. Always talk to your doctor about your psoriasis, and do not ' +
   'change your treatment because of this app.';
 
-export const DISCLAIMER_SHORT = 'Experimental. Not medical advice.';
+export const DISCLAIMER_SHORT = 'Not medical advice.';
 
 export const RISK_HORIZON_KICKER = 'Flare risk score for the next 3 days';
 

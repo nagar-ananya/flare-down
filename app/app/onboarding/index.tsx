@@ -7,6 +7,7 @@ import { ChoiceRow, StepProgress, ToggleRow } from '../../src/components/inputs'
 import { CheckIcon, LeafIcon, PinIcon, ShieldIcon, WatchIcon } from '../../src/components/icons';
 import { Reveal } from '../../src/components/motion';
 import { Button, Card, IconBadge, Kicker, Screen, Txt } from '../../src/components/primitives';
+import { DEMO_BUILD } from '../../src/constants/build';
 import { DISCLAIMER_FULL } from '../../src/constants/copy';
 import { saveProfile } from '../../src/db/queries';
 import { useApp } from '../../src/hooks/appState';
@@ -236,23 +237,36 @@ export default function OnboardingScreen(): React.ReactElement {
       {step === 'health' ? (
         <Reveal>
           <IconBadge background={palette.primarySoft} size={54}>
-            <WatchIcon size={24} color={palette.primary} />
+            {DEMO_BUILD ? (
+              <WatchIcon size={24} color={palette.primary} />
+            ) : (
+              <CheckIcon size={24} color={palette.primary} />
+            )}
           </IconBadge>
 
-          <Txt variant="title" style={{ marginTop: spacing.lg }}>
-            Let Fitbit fill in your sleep?
-          </Txt>
-          <Txt tone="muted" style={{ marginTop: spacing.sm, lineHeight: 23 }}>
-            FlareDown will be able to read your sleep from Fitbit later. For now you can just enter
-            your sleep in the daily check-in.
-          </Txt>
+          {/* Fitbit isn't ready yet, so store builds skip straight to the last step. */}
+          {DEMO_BUILD ? (
+            <>
+              <Txt variant="title" style={{ marginTop: spacing.lg }}>
+                Let Fitbit fill in your sleep?
+              </Txt>
+              <Txt tone="muted" style={{ marginTop: spacing.sm, lineHeight: 23 }}>
+                FlareDown will be able to read your sleep from Fitbit later. For now you can just
+                enter your sleep in the daily check-in.
+              </Txt>
 
-          <Card style={{ marginTop: spacing.xl }}>
-            <Txt variant="label">Not yet connected</Txt>
-            <Txt variant="caption" tone="faint" style={{ marginTop: spacing.sm, lineHeight: 18 }}>
-              Fitbit support is coming soon. Until then you enter your sleep in the check-in.
+              <Card style={{ marginTop: spacing.xl }}>
+                <Txt variant="label">Not yet connected</Txt>
+                <Txt variant="caption" tone="faint" style={{ marginTop: spacing.sm, lineHeight: 18 }}>
+                  Fitbit support is coming soon. Until then you enter your sleep in the check-in.
+                </Txt>
+              </Card>
+            </>
+          ) : (
+            <Txt variant="title" style={{ marginTop: spacing.lg }}>
+              You're all set
             </Txt>
-          </Card>
+          )}
 
           <Card
             tone="alt"
@@ -275,13 +289,15 @@ export default function OnboardingScreen(): React.ReactElement {
             disabled={saving}
             style={{ marginTop: spacing.xl }}
           />
-          <Button
-            label="Skip for now"
-            variant="quiet"
-            onPress={() => void finish()}
-            disabled={saving}
-            style={{ marginTop: spacing.sm }}
-          />
+          {DEMO_BUILD ? (
+            <Button
+              label="Skip for now"
+              variant="quiet"
+              onPress={() => void finish()}
+              disabled={saving}
+              style={{ marginTop: spacing.sm }}
+            />
+          ) : null}
         </Reveal>
       ) : null}
     </Screen>

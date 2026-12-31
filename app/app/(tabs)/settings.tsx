@@ -15,6 +15,7 @@ import {
 } from '../../src/components/icons';
 import { PressableScale, Reveal } from '../../src/components/motion';
 import { Card, IconBadge, Screen, ScreenTitle, Txt } from '../../src/components/primitives';
+import { DEMO_BUILD } from '../../src/constants/build';
 import { countCheckInDays, deleteCheckIn, getMeta, setMeta } from '../../src/db/queries';
 import {
   DEFAULT_SEED_DAYS,
@@ -36,6 +37,9 @@ const ROWS = [
   { key: 'delete', title: 'Delete all data', icon: TrashIcon, path: '/settings-delete', destructive: true },
 ] as const;
 
+// The AI page is only a preview, so store builds hide it.
+const VISIBLE_ROWS = ROWS.filter((row) => DEMO_BUILD || row.key !== 'ai');
+
 export default function SettingsScreen(): React.ReactElement {
   const { palette } = useTheme();
   const router = useRouter();
@@ -51,11 +55,12 @@ export default function SettingsScreen(): React.ReactElement {
     if (!db) return;
     void countCheckInDays(db).then(setDays);
     void getMeta(db, DEV_MODE_KEY).then((value) => {
-      if (value !== null) setDevMode(value === '1');
+      if (DEMO_BUILD && value !== null) setDevMode(value === '1');
     });
   }, [db]);
 
   const onFooterTap = (): void => {
+    if (!DEMO_BUILD) return;
     const now = Date.now();
     const t = taps.current;
     t.count = now - t.last < 1500 ? t.count + 1 : 1;
@@ -177,7 +182,7 @@ export default function SettingsScreen(): React.ReactElement {
 
       <Reveal delay={70}>
         <View style={{ marginTop: spacing.lg }}>
-          {ROWS.filter((row) => !row.destructive).map(renderRow)}
+          {VISIBLE_ROWS.filter((row) => !row.destructive).map(renderRow)}
 
           <PressableScale
             onPress={confirmClearToday}
@@ -199,7 +204,7 @@ export default function SettingsScreen(): React.ReactElement {
             </Card>
           </PressableScale>
 
-          {ROWS.filter((row) => row.destructive).map(renderRow)}
+          {VISIBLE_ROWS.filter((row) => row.destructive).map(renderRow)}
         </View>
       </Reveal>
 

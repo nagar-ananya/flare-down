@@ -20,6 +20,8 @@ cd app
 npx expo run:android
 ```
 
+For the demo phone, `npm run android:demo` builds a version that keeps the developer tools (5 taps on the version line in Settings) and the AI preview. Store builds leave both out.
+
 ## Rules
 
 The score adds up the points from these 12 rules. They live in `app/assets/rulebook.json`.
