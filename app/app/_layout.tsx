@@ -47,6 +47,8 @@ function Gate(): React.ReactElement {
           headerTintColor: palette.text,
           headerTitleStyle: { fontSize: 17, fontWeight: '600' },
           headerShadowVisible: false,
+          // Just the arrow, so screens opened from a tab don't show "(tabs)".
+          headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: palette.background },
         }}
       >

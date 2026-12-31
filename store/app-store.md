@@ -72,15 +72,23 @@ Answer **None / No** to everything except anything about medical or health infor
 - Contact: parent's name, phone and email (only Apple sees this)
 - Notes:
 
-> FlareDown needs no account. All data stays on the device.
+> FlareDown needs no account or login and has no in-app purchases. All check-in data stays on the device.
 >
-> To try it: finish the short setup, then tap "Log today's check-in" on the home screen and answer the questions. The flare risk score appears as soon as you save. For the first 14 days it is marked as an early score, because some rules look back up to two weeks. The screenshots show the app after a month of check-ins.
+> 1. Screen recording: attached to our reply in App Store Connect, recorded on an iPhone running the latest iOS.
 >
-> Location: the app asks for approximate location only, rounds it to about 1 km and sends it to Open-Meteo (open-meteo.com) for weather and air quality. You can skip location and type a city instead.
+> 2. Purpose and audience: FlareDown is a daily tracker for people with psoriasis. Flares are often set off by triggers such as stress, poor sleep, infections like strep throat, skin injury, certain foods and cold, dry weather, but a flare usually shows up days or weeks after the trigger, so the two are hard to connect. FlareDown records a 30-second daily check-in, adds local weather automatically and shows a flare risk score from 0 to 100 for the next 3 days. The score is 12 simple rules, based on published research on psoriasis triggers, added together. The app shows how many points each rule added and why it matters, and suggests something simple to do about it: guided breathing, recipes, gentle stretches or a skin routine. Users can export their history to share with their doctor. It was built by Ananya Nagar, a high school student whose mother has psoriasis.
 >
-> FlareDown is a personal tracking tool and shows a disclaimer during setup and in Settings → Scoring & disclaimer. It does not diagnose or recommend treatment.
+> 3. How to use it: launch the app and finish the short setup (accept the disclaimer, choose a psoriasis type and roughly when it started, and optionally allow approximate location). On the Today screen, tap "Log today's check-in", answer the nine questions and tap Save. The score appears right away. For the first 14 days it is marked as an early score, because some rules look back up to two weeks. Tap "See how the points add up" to see each rule's points; the Rules tab explains every rule. History shows a calendar of past days, and "Log a missed day" fills in a gap. Reset has guided breathing, recipes, stretches with a timer and a skin routine checklist. Settings has Profile, Export, Scoring & disclaimer and Delete all data. No login, sample files or special setup are needed. The screenshots show the app after a month of check-ins.
+>
+> 4. External services: Open-Meteo (open-meteo.com) Forecast and Air Quality APIs. The app sends only the approximate location, rounded to about 1 km, and gets back temperature, sunshine and air quality. No account or key is used, and the data (CC BY 4.0) is credited in the app. Location comes from Apple's Core Location, only with permission. If location isn't allowed, the app still works and leaves out the three weather rules. There are no analytics, ads, sign-in, payments or AI services, and no server of our own.
+>
+> 5. Regions: the app works the same in every region where it is offered. It is in English, and Open-Meteo covers the whole world. It is not offered in China mainland.
+>
+> 6. Regulation and third-party material: FlareDown is a personal tracking tool, not a regulated medical device (declared in App Compliance). It does not diagnose, treat or give medical advice, and it shows a disclaimer during setup and in Settings → Scoring & disclaimer. The only third-party content is Open-Meteo weather data, credited on the Today screen. The recipe pictures and exercise animations are drawn by the app itself.
+>
+> 7. In-App Purchase: none. The app is free and has nothing to buy.
 
-- Attachment: optional. A short screen recording of the app with a month of data helps the reviewer see the full score.
+- Attachment: not needed here. Apple asked for the screen recording as an attachment to the reply in App Review.
 
 ## Screenshots
 

@@ -22,7 +22,7 @@ FlareDown does not ask for your name, email, phone number or date of birth, and 
 
 If you allow it, FlareDown asks your phone for your **approximate** location (not your exact location). Before it is used, it is rounded to about 1 km. The rounded location is sent over a secure (HTTPS) connection to [Open-Meteo](https://open-meteo.com), a free weather service, to get the local weather and air quality. Like any website, Open-Meteo also sees your device's IP address when the app connects. Open-Meteo's own terms are at [open-meteo.com/en/terms](https://open-meteo.com/en/terms).
 
-Nothing else from the app is sent to Open-Meteo or anyone else. You can say no to location and type a city instead, or turn location off at any time in your phone's settings.
+Nothing else from the app is sent to Open-Meteo or anyone else. You can say no to location (the app still works, just without the weather rules) or turn it off at any time in your phone's settings.
 
 ## What the app does not do
 

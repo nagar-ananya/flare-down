@@ -17,7 +17,7 @@ Right after your first check-in. For the first 14 days it is marked as an early 
 Yes. Open History and tap **Log a missed day**.
 
 **Why does it ask for my location?**
-Only to look up local weather and air quality, which can affect psoriasis. It uses your approximate location, rounded to about 1 km. You can type a city instead.
+Only to look up local weather and air quality, which can affect psoriasis. It uses your approximate location, rounded to about 1 km. Location is optional: without it, the app still works and leaves out the three weather rules.
 
 **Where is my data stored?**
 Only on your phone. There is no account. See the [privacy policy](privacy).
